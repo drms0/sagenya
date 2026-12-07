@@ -70,6 +70,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .meta{color:var(--mute);font-size:14px;margin-top:8px}
 .article-body{padding-top:0;border-top:none}
 .article-body p{color:var(--text);max-width:720px;margin-bottom:18px;font-size:16px}
+.article-body ul,.article-body ol{color:var(--text);max-width:720px;margin:0 0 18px 22px;font-size:16px}
+.article-body li{margin-bottom:8px}
+.article-body h2{font-size:22px;margin:36px 0 14px}
 .ghost-list{list-style:none;margin-top:16px}
 .ghost-list li{margin-bottom:10px}
 @media(max-width:800px){.hero,.two{grid-template-columns:1fr}.hero svg{max-width:220px}nav a{margin-left:14px}.btn.ghost{margin:12px 0 0}}
