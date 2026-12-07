@@ -98,6 +98,68 @@
       <div class="step"><h3>Priorización</h3><p>Qué migrar primero según impacto, costo y dependencias.</p></div>
       <div class="step"><h3>Plan</h3><p>Hoja de ruta concreta, con fases, responsables y criterios de verificación.</p></div>
     </div>
+    <p style="margin-top:28px"><a class="btn ghost" href="#autoevaluacion">Hacer autoevaluación rápida</a></p>
+  </div>
+</section>
+
+<section id="autoevaluacion">
+  <div class="wrap">
+    <h2>Autoevaluación rápida</h2>
+    <p class="sub">8 preguntas para tener una idea general de dónde está tu organización. Es orientativo, no reemplaza un diagnóstico real.</p>
+    <form id="quiz-form">
+      <div class="steps" style="grid-template-columns:1fr;gap:28px">
+        <div class="step">
+          <h3>1. ¿Sabes en qué sistemas se usa cifrado (TLS, VPN, firmas, bases de datos)?</h3>
+          <p><label><input type="radio" name="q1" value="2" required> Tenemos un inventario</label><br>
+          <label><input type="radio" name="q1" value="1"> Tenemos una idea general</label><br>
+          <label><input type="radio" name="q1" value="0"> No lo sabemos</label></p>
+        </div>
+        <div class="step">
+          <h3>2. ¿Tienes certificados o claves sin rotar hace más de 2 años?</h3>
+          <p><label><input type="radio" name="q2" value="2" required> No</label><br>
+          <label><input type="radio" name="q2" value="1"> Sí, algunos</label><br>
+          <label><input type="radio" name="q2" value="0"> No lo sabemos</label></p>
+        </div>
+        <div class="step">
+          <h3>3. ¿Manejas datos que deben seguir confidenciales 10 años o más?</h3>
+          <p><label><input type="radio" name="q3" value="2" required> No</label><br>
+          <label><input type="radio" name="q3" value="1"> Sí, algunos</label><br>
+          <label><input type="radio" name="q3" value="0"> Sí, varios</label></p>
+        </div>
+        <div class="step">
+          <h3>4. ¿Tienes un plan documentado para migrar de algoritmo si uno actual se debilita?</h3>
+          <p><label><input type="radio" name="q4" value="2" required> Sí</label><br>
+          <label><input type="radio" name="q4" value="1"> En borrador</label><br>
+          <label><input type="radio" name="q4" value="0"> No</label></p>
+        </div>
+        <div class="step">
+          <h3>5. ¿Tus proveedores externos han confirmado su plan de migración poscuántica?</h3>
+          <p><label><input type="radio" name="q5" value="2" required> Sí</label><br>
+          <label><input type="radio" name="q5" value="1"> No lo hemos preguntado</label><br>
+          <label><input type="radio" name="q5" value="0"> No aplica / no lo sé</label></p>
+        </div>
+        <div class="step">
+          <h3>6. Si tuvieras que reemplazar un algoritmo criptográfico en 12 meses, ¿qué pasaría?</h3>
+          <p><label><input type="radio" name="q6" value="2" required> Tenemos un plan claro</label><br>
+          <label><input type="radio" name="q6" value="1"> Nos tomaría tiempo pero es posible</label><br>
+          <label><input type="radio" name="q6" value="0"> No lo sabemos</label></p>
+        </div>
+        <div class="step">
+          <h3>7. ¿Haces copias de seguridad y pruebas de restauración periódicas?</h3>
+          <p><label><input type="radio" name="q7" value="2" required> Sí</label><br>
+          <label><input type="radio" name="q7" value="1"> A veces</label><br>
+          <label><input type="radio" name="q7" value="0"> No</label></p>
+        </div>
+        <div class="step">
+          <h3>8. ¿Alguien tiene la responsabilidad explícita de la seguridad criptográfica?</h3>
+          <p><label><input type="radio" name="q8" value="2" required> Sí</label><br>
+          <label><input type="radio" name="q8" value="1"> Está repartido informalmente</label><br>
+          <label><input type="radio" name="q8" value="0"> No</label></p>
+        </div>
+      </div>
+      <p style="margin-top:28px"><button type="submit" class="btn primary">Ver resultado</button></p>
+    </form>
+    <div id="quiz-result" class="card" style="display:none;margin-top:28px;max-width:640px"></div>
   </div>
 </section>
 
@@ -216,6 +278,36 @@
   </div>
 </section>
 
+<section id="faq">
+  <div class="wrap">
+    <h2>Preguntas frecuentes sobre el diagnóstico</h2>
+    <details>
+      <summary>¿Qué incluye el diagnóstico de preparación criptográfica?</summary>
+      <p>Cuatro pasos: inventario de dónde se usa criptografía, evaluación de qué datos y algoritmos están en riesgo, priorización según impacto y costo, y un plan de migración con fases y responsables.</p>
+    </details>
+    <details>
+      <summary>¿Cuánto dura el proceso?</summary>
+      <p>Depende del tamaño y la complejidad de la organización. El cronograma específico se define durante el alcance inicial, antes de empezar.</p>
+    </details>
+    <details>
+      <summary>¿Qué se entrega al final?</summary>
+      <p>Un informe con el inventario criptográfico, el mapa de riesgos y un plan de migración priorizado, con pasos concretos para ejecutarlo.</p>
+    </details>
+    <details>
+      <summary>¿Cómo protegen la confidencialidad de nuestra información?</summary>
+      <p>Tú defines el estándar de manejo y seguridad de los datos que tocamos. El alcance, los límites y los entregables se acuerdan por escrito antes de empezar, y no se prueba nada que no esté autorizado.</p>
+    </details>
+    <details>
+      <summary>¿Necesitamos tener ya un inventario de nuestros sistemas?</summary>
+      <p>No. Construir ese inventario es justamente el primer paso del diagnóstico.</p>
+    </details>
+    <details>
+      <summary>¿El diagnóstico reemplaza una auditoría de cumplimiento formal?</summary>
+      <p>No. Sagenya no es una entidad certificadora ni emite certificaciones. El diagnóstico puede servir de insumo técnico para un proceso de cumplimiento, pero no lo sustituye.</p>
+    </details>
+  </div>
+</section>
+
 <section id="contacto" class="contact">
   <div class="wrap">
     <h2>Hablemos de tu superficie criptográfica</h2>
@@ -234,5 +326,42 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  var form = document.getElementById('quiz-form');
+  var resultBox = document.getElementById('quiz-result');
+  if (!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var data = new FormData(form);
+    var total = 0;
+    for (var i = 1; i <= 8; i++) {
+      var v = data.get('q' + i);
+      total += v ? parseInt(v, 10) : 0;
+    }
+    var nivel, mensaje;
+    if (total >= 12) {
+      nivel = 'Buen punto de partida';
+      mensaje = 'Ya tienes varias piezas en orden. Un diagnóstico formal puede ayudarte a confirmar prioridades y cerrar los puntos que quedan sueltos.';
+    } else if (total >= 6) {
+      nivel = 'Hay trabajo por hacer, pero es manejable';
+      mensaje = 'Hay áreas claras para mejorar. Un inventario y un plan priorizado te permitirían avanzar sin tener que resolver todo a la vez.';
+    } else {
+      nivel = 'Conviene empezar pronto';
+      mensaje = 'Todavía no hay visibilidad ni plan. No es motivo de alarma, pero sí una señal clara de que conviene arrancar con un inventario básico.';
+    }
+    resultBox.innerHTML =
+      '<p class="tag">Resultado: ' + total + ' / 16</p>' +
+      '<h3>' + nivel + '</h3>' +
+      '<p>' + mensaje + '</p>' +
+      '<p style="margin-top:16px"><a class="btn ghost" href="mailto:contacto@sagenya.sbs?subject=' +
+      encodeURIComponent('Autoevaluación Sagenya (' + total + '/16)') +
+      '&body=' + encodeURIComponent('Hola, hice la autoevaluación de Sagenya y obtuve ' + total + '/16 ("' + nivel + '"). Quisiera conversar sobre los siguientes pasos.') +
+      '">Conversar sobre este resultado</a></p>';
+    resultBox.style.display = 'block';
+    resultBox.scrollIntoView({behavior: 'smooth', block: 'center'});
+  });
+})();
+</script>
 </body>
 </html>
