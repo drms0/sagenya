@@ -2,6 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('sagenya-theme');
+    if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}
+    document.documentElement.setAttribute('data-theme',t);
+  }catch(e){document.documentElement.setAttribute('data-theme','dark');}
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Divulgación responsable | Sagenya</title>
 <link rel="canonical" href="https://sagenya.sbs/seguridad">
@@ -21,27 +30,55 @@
 <meta name="twitter:description" content="Política de divulgación responsable de Sagenya: cómo reportar una vulnerabilidad de seguridad y qué esperar del proceso.">
 <meta name="twitter:image" content="https://sagenya.sbs/img/og-image.png">
 <link rel="stylesheet" href="/styles.css">
+<script src="/theme-nav.js" defer></script>
 </head>
 <body>
 
 <header>
-  <div class="wrap nav">
+  <div class="wrap nav-bar">
     <a href="/" class="brand" aria-label="Sagenya">
-      <svg viewBox="0 0 100 100" fill="none" stroke="#e9eaec" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+      <svg class="logo-mark" viewBox="0 0 100 100" fill="none" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
         <rect x="10" y="10" width="80" height="80"/><rect x="30" y="30" width="40" height="40"/>
         <path d="M10 10L30 30M90 10L70 30M90 90L70 70M10 90L30 70"/>
-        <circle cx="90" cy="10" r="5" fill="#ffd21f" stroke="none"/><circle cx="70" cy="30" r="5" fill="#ffd21f" stroke="none"/>
+        <circle class="logo-dot" cx="90" cy="10" r="5" stroke="none"/><circle class="logo-dot" cx="70" cy="30" r="5" stroke="none"/>
       </svg>
       SAGENYA
     </a>
-    <nav>
-      <a href="/#servicios">Servicios</a>
-      <a href="/#diagnostico">Diagnóstico</a>
-      <a href="/#enfoque">Enfoque</a>
-      <a href="/publicaciones/">Publicaciones</a>
-      <a href="/noticias/">Noticias</a>
-      <a href="/#contacto">Contacto</a>
-    </nav>
+    <div class="nav-controls">
+      <nav class="site-nav site-nav--desktop">
+        <a href="/#servicios">Servicios</a>
+        <a href="/#diagnostico" class="nav-cta">Diagnóstico</a>
+        <a href="/#enfoque">Enfoque</a>
+        <a href="/publicaciones/">Publicaciones</a>
+        <a href="/noticias/">Noticias</a>
+        <a href="/#contacto">Contacto</a>
+      </nav>
+      <button type="button" id="theme-toggle" class="icon-btn" aria-label="Cambiar a modo claro"
+              data-label-light="Cambiar a modo claro" data-label-dark="Cambiar a modo oscuro">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+          <path d="M20.742 13.045A8.088 8.088 0 0 1 9.455 1.758 10.1 10.1 0 1 0 20.742 13.045Z"/>
+        </svg>
+      </button>
+      <details class="nav-disclosure">
+        <summary class="icon-btn" aria-label="Abrir menú" aria-expanded="false">
+          <svg class="icon-burger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </summary>
+        <nav class="site-nav site-nav--mobile">
+          <a href="/#servicios">Servicios</a>
+          <a href="/#diagnostico" class="nav-cta">Diagnóstico</a>
+          <a href="/#enfoque">Enfoque</a>
+          <a href="/publicaciones/">Publicaciones</a>
+          <a href="/noticias/">Noticias</a>
+          <a href="/#contacto">Contacto</a>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
 
