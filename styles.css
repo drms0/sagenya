@@ -77,4 +77,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .ghost-list li{margin-bottom:10px}
 #quiz-form label{color:var(--text);font-size:14px;display:inline-flex;align-items:center;gap:6px;margin:4px 0}
 #quiz-form input[type="radio"]{accent-color:var(--accent)}
+.contact-form{max-width:480px;margin:0 auto 24px;text-align:left}
+.contact-form label{display:block;color:var(--text);font-size:14px;margin-bottom:14px}
+.contact-form input[type="text"],.contact-form input[type="email"],.contact-form select,.contact-form textarea{
+  width:100%;margin-top:6px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:4px;color:var(--text);font-family:inherit;font-size:14px}
+.contact-form textarea{min-height:110px;resize:vertical}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.hp-field{position:absolute;left:-9999px;top:-9999px;opacity:0;pointer-events:none}
+#form-status{margin-top:14px;font-size:14px;min-height:20px}
+#form-status.ok{color:var(--accent)}
+#form-status.err{color:#ff8080}
 @media(max-width:800px){.hero,.two{grid-template-columns:1fr}.hero svg{max-width:220px}nav a{margin-left:14px}.btn.ghost{margin:12px 0 0}}

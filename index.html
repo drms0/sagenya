@@ -312,8 +312,49 @@
   <div class="wrap">
     <h2>Hablemos de tu superficie criptográfica</h2>
     <p class="sub">Cuéntanos qué sistemas manejas y qué te preocupa. Respondemos con un alcance claro y sin compromiso.</p>
-    <a class="btn primary" href="mailto:contacto@sagenya.sbs">Escribir a Sagenya</a>
-    <a class="btn ghost" href="https://www.linkedin.com/in/sergio-borjas-8632a6199" target="_blank" rel="noopener">LinkedIn</a>
+
+    <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="e81fe169-d489-40e5-a077-b3e8ef155683">
+      <input type="hidden" name="subject" value="Nuevo contacto desde sagenya.sbs">
+      <input type="hidden" name="from_name" value="Formulario Sagenya">
+      <input type="hidden" name="redirect" value="https://sagenya.sbs/?enviado=1#contacto">
+
+      <!-- Honeypot: campo señuelo, oculto para personas, visible para bots -->
+      <label class="hp-field" aria-hidden="true">
+        No llenar este campo
+        <input type="text" name="botcheck" tabindex="-1" autocomplete="off">
+      </label>
+
+      <label>Nombre*
+        <input type="text" name="name" required maxlength="100" autocomplete="name">
+      </label>
+      <label>Correo*
+        <input type="email" name="email" required maxlength="150" autocomplete="email">
+      </label>
+      <label>Organización
+        <input type="text" name="organizacion" maxlength="150" autocomplete="organization">
+      </label>
+      <label>Tipo de servicio
+        <select name="tipo_servicio">
+          <option value="">Selecciona una opción</option>
+          <option>Diagnóstico de preparación criptográfica</option>
+          <option>Bug bounty / investigación de vulnerabilidades</option>
+          <option>Ciberseguridad y verificación periódica</option>
+          <option>Recuperación ante ransomware</option>
+          <option>Recuperación de datos sensibles</option>
+          <option>Otro</option>
+        </select>
+      </label>
+      <label>Mensaje*
+        <textarea name="message" required maxlength="2000"></textarea>
+      </label>
+
+      <button type="submit" class="btn primary">Enviar mensaje</button>
+      <p id="form-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <p>¿Prefieres escribir directo? <a href="mailto:contacto@sagenya.sbs">contacto@sagenya.sbs</a></p>
+    <p><a class="btn ghost" href="https://www.linkedin.com/in/sergio-borjas-8632a6199" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
 </section>
 </main>
@@ -327,6 +368,36 @@
 </footer>
 
 <script>
+(function(){
+  // Mejora progresiva del formulario de contacto (Web3Forms).
+  // Si este script falla o no corre, el <form> sigue funcionando por su
+  // action/method nativos (POST normal + redirect de vuelta al sitio).
+  var cform = document.getElementById('contact-form');
+  if (!cform) return;
+  var status = document.getElementById('form-status');
+  cform.addEventListener('submit', function(e){
+    e.preventDefault();
+    status.className = '';
+    status.textContent = 'Enviando...';
+    var data = new FormData(cform);
+    fetch(cform.action, {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    })
+      .then(function(r){ return r.json(); })
+      .then(function(json){
+        if (!json.success) throw new Error('web3forms error');
+        cform.reset();
+        status.className = 'ok';
+        status.textContent = 'Mensaje enviado. Te responderemos pronto a contacto@sagenya.sbs.';
+      })
+      .catch(function(){
+        status.className = 'err';
+        status.innerHTML = 'No se pudo enviar el mensaje. Escríbenos directo a <a href="mailto:contacto@sagenya.sbs">contacto@sagenya.sbs</a>.';
+      });
+  });
+})();
 (function(){
   var form = document.getElementById('quiz-form');
   var resultBox = document.getElementById('quiz-result');
